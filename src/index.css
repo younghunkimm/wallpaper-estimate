@@ -2,18 +2,18 @@
 
 :root {
   font-family: Pretendard, "Noto Sans KR", system-ui, sans-serif;
-  color: #17324d;
-  background: #f5f7f8;
+  color: #071d49;
+  background: #f4f7fc;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 
-  --color-text: #17324d;
+  --color-text: #071d49;
   --color-muted: #526577;
-  --color-primary: #087f7a;
-  --color-primary-hover: #066b67;
-  --color-background: #f5f7f8;
+  --color-primary: #164b96;
+  --color-primary-hover: #103a78;
+  --color-background: #f4f7fc;
   --color-surface: #ffffff;
-  --color-border: #d5dfe3;
+  --color-border: #d5dfed;
   --color-warning: #a64b00;
   --color-focus: #075eaa;
   --space-1: 4px;

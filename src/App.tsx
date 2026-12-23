@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowDown, ArrowRight, Check, House, Layers3, Ruler, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, Layers3, Ruler, Sparkles } from 'lucide-react'
 import { Button } from './components/Button'
 import { Card } from './components/Card'
 import { Checkbox } from './components/Checkbox'
@@ -106,7 +106,7 @@ function App() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="#main" aria-label="도배 견적, 본문으로 이동">
-            <span className="brand__icon"><House size={19} strokeWidth={2.2} aria-hidden="true" /></span>
+            <img className="brand__icon" src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
             <span>도배<span className="brand__accent">견적</span></span>
           </a>
           <span className="header-note">우리 집 도배, 차근차근 준비하기</span>
