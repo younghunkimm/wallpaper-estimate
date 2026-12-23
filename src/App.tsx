@@ -6,6 +6,9 @@ import { Card } from './components/Card'
 import { Checkbox } from './components/Checkbox'
 import { RadioGroup } from './components/RadioGroup'
 import { TextField } from './components/TextField'
+import { EstimateEditor } from './features/estimate/EstimateEditor'
+import { editEstimateItem } from './features/estimate/editEstimate'
+import type { EditableField } from './features/estimate/editEstimate'
 import { initialEstimateInput } from './types/estimate'
 import type { BuildingType, EstimateInput, EstimateResult, WallpaperGrade, WorkScope } from './types/estimate'
 import { calculateEstimate } from './utils/calculateEstimate'
@@ -33,6 +36,7 @@ function App() {
   const [input, setInput] = useState<EstimateInput>({ ...initialEstimateInput })
   const [result, setResult] = useState<EstimateResult | null>(null)
   const [error, setError] = useState('')
+  const [costError, setCostError] = useState('')
 
   function updateInput<K extends keyof EstimateInput>(key: K, value: EstimateInput[K]) {
     setInput((current) => ({ ...current, [key]: value }))
@@ -50,6 +54,18 @@ function App() {
       return
     }
     setError('')
+    setCostError('')
+    setResult(outcome.estimate)
+  }
+
+  function handleCostEdit(itemId: string, field: EditableField, value: string) {
+    if (!result) return
+    const outcome = editEstimateItem(result, itemId, field, value)
+    if (!outcome.ok) {
+      setCostError(outcome.error)
+      return
+    }
+    setCostError('')
     setResult(outcome.estimate)
   }
 
@@ -103,8 +119,8 @@ function App() {
               </form>
             </Card>
             {result && (
-              <section className="result-section" aria-labelledby="basis-title" aria-live="polite">
-                <div className="result-lead"><ArrowDown size={16} aria-hidden="true" /> 입력하신 조건의 산출 결과입니다</div>
+              <section className="result-section" aria-labelledby="basis-title">
+                <div className="result-lead" role="status"><ArrowDown size={16} aria-hidden="true" /> 입력하신 조건의 산출 결과입니다</div>
                 <Card className="basis-card">
                   <div className="basis-heading"><span className="heading-icon"><Layers3 size={20} aria-hidden="true" /></span><div><p className="section-kicker">산출 결과</p><h2 id="basis-title">견적 산출 근거</h2></div></div>
                   <p className="basis-notice">아래 수량은 검토 중인 임시 산출 기준을 적용한 참고값입니다.</p>
@@ -115,6 +131,7 @@ function App() {
                     <div><dt>투입 인원 <small>({buildingNames[result.submittedInput.buildingType]}{result.submittedInput.occupied ? ', 짐 있음' : ''})</small></dt><dd>{result.basis.workers} <span>품</span></dd></div>
                   </dl>
                 </Card>
+                <EstimateEditor estimate={result} error={costError} onEdit={handleCostEdit} />
               </section>
             )}
           </section>
