@@ -2,7 +2,6 @@ import { Plus, ReceiptText, Trash2 } from 'lucide-react'
 import { useRef } from 'react'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
-import { prices } from '../../data/prices'
 import type { AdjustableNumber, EstimateItem, EstimateResult } from '../../types/estimate'
 import type { CustomCategory, EditableField } from './editEstimate'
 import { formatEstimateWon } from './formatEstimate'
@@ -22,7 +21,6 @@ function inputValue(value: AdjustableNumber) {
 }
 
 function CostItem({ item, onEdit, onRename, onRemove, errorField, focusName }: { item: EstimateItem; onEdit: EstimateEditorProps['onEdit']; onRename: EstimateEditorProps['onRename']; onRemove: EstimateEditorProps['onRemove']; errorField: EstimateEditorProps['errorField']; focusName: (id: string, node: HTMLInputElement | null) => void }) {
-  const isReferencePrice = item.origin === 'automatic' && prices.some((price) => price.id === item.priceId && price.status === 'reference')
   const amount = formatEstimateWon(item.subtotalKrw)
   const fallbackName = item.category === 'wallpaper' ? '추가 벽지' : item.category === 'material' ? '추가 부자재' : '기타 항목'
   const accessibleName = item.name || fallbackName
@@ -36,7 +34,6 @@ function CostItem({ item, onEdit, onRename, onRemove, errorField, focusName }: {
             <Button variant="secondary" className="remove-item" aria-label={`${accessibleName} 삭제`} onClick={(event) => { event.currentTarget.closest('.cost-group')?.querySelector<HTMLButtonElement>('.add-item')?.focus(); onRemove(item.id) }}><Trash2 size={15} aria-hidden="true" /> 삭제</Button>
           </>
         ) : <h4>{item.name}</h4>}
-        {isReferencePrice && item.unitPriceKrw.manual === null && <span className="cost-item__reference">참고 단가</span>}
       </div>
       {item.id === 'putty_labor' && <p className="cost-item__note">필요 시 수량을 직접 입력해 주세요.</p>}
       <div className="cost-item__calculation">
@@ -79,7 +76,6 @@ export function EstimateEditor({ estimate, error, errorField, onEdit, onAdd, onR
       <Card className="cost-card">
         <div className="basis-heading"><span className="heading-icon"><ReceiptText size={20} aria-hidden="true" /></span><div><p className="section-kicker">상세 비용</p><h2 id="cost-title">상세 견적 수정</h2></div></div>
         <p className="cost-intro">수량과 단가를 바꾸면 항목 금액이 바로 반영됩니다.</p>
-        <p className="cost-notice">참고 단가와 자동 수량은 검토 중인 값입니다. 실제 시공에 맞게 확인해 주세요.</p>
         {error && <p id="cost-error-message" className="cost-error" role="alert">{error}</p>}
         {groups.map((group, index) => (
           <div className="cost-group" key={group.name}>

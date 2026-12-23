@@ -128,7 +128,6 @@ function App() {
                 <div><p className="section-kicker">시작하기</p><h2 id="form-title">시공 정보 입력</h2></div>
               </div>
               <p className="card-description">공간과 시공 조건을 선택해 주세요.</p>
-              <p className="storage-info">{storageWarning ? '자동 저장 상태는 아래 안내를 확인해 주세요.' : '작성 내용은 이 브라우저에 자동 저장됩니다.'}</p>
               {storageWarning && <p className="storage-warning" role="alert">{storageWarning}</p>}
 
               <form className="estimate-form" onSubmit={handleSubmit} noValidate>
@@ -158,7 +157,6 @@ function App() {
                 <div className="result-lead" role="status"><ArrowDown size={16} aria-hidden="true" /> 입력하신 조건의 산출 결과입니다</div>
                 <Card className="basis-card">
                   <div className="basis-heading"><span className="heading-icon"><Layers3 size={20} aria-hidden="true" /></span><div><p className="section-kicker">산출 결과</p><h2 id="basis-title">견적 산출 근거</h2></div></div>
-                  <p className="basis-notice">아래 수량은 검토 중인 임시 산출 기준을 적용한 참고값입니다.</p>
                   <dl className="basis-grid">
                     <div><dt>시공 범위</dt><dd>{scopeNames[result.basis.workScope]}</dd></div>
                     <div><dt>산출 면적 {result.submittedInput.balconyExtended && <small>(확장 포함)</small>}</dt><dd>{result.basis.workAreaPyeong?.toFixed(1)} <span>평</span></dd></div>
@@ -183,7 +181,6 @@ function App() {
               <li><Check size={16} aria-hidden="true" /> 원하는 시공 범위와 벽지 선택</li>
               <li><Check size={16} aria-hidden="true" /> 거주 및 발코니 확장 여부 확인</li>
             </ul>
-            <p className="guide-footnote">산출 기준은 검토 중이며 실제 시공 조건에 따라 달라질 수 있습니다.</p>
           </aside>
         </div>
 

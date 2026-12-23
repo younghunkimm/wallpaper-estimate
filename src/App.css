@@ -24,7 +24,6 @@
 .section-kicker { margin: 0 0 3px; color: #164b96; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
 .card-heading h2, .basis-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
 .card-description { margin: 20px 0 30px; color: #526577; font-size: 14px; }
-.storage-info { margin: -18px 0 24px; color: #526577; font-size: 12px; }
 .estimate-form { display: flex; flex-direction: column; gap: 24px; }
 .form-divider { height: 1px; background: #e9eef6; }
 .form-group .ui-field__label { margin-bottom: 12px; font-size: 15px; }
@@ -53,13 +52,11 @@
 .guide-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; color: #304b70; font-size: 13px; }
 .guide-list li { display: flex; align-items: flex-start; gap: 8px; }
 .guide-list svg { flex: none; color: #164b96; }
-.guide-footnote { margin: 29px 0 0; color: #52627c; font-size: 12px; line-height: 1.6; }
 
 .result-section { max-width: 756px; margin-top: 32px; }
 .result-lead { display: flex; align-items: center; gap: 7px; margin-bottom: 12px; color: #526577; font-size: 13px; }
 .basis-card.ui-card { padding: 32px; border-color: #dfe7f3; }
-.basis-notice { margin: 20px 0; padding: 12px 14px; border-radius: 8px; background: #fff7e8; color: #874800; font-size: 13px; line-height: 1.6; }
-.basis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; margin: 0; border: 1px solid #e5edf8; border-radius: 8px; background: #e5edf8; }
+.basis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; margin: 20px 0 0; border: 1px solid #e5edf8; border-radius: 8px; background: #e5edf8; }
 .basis-grid > div { min-width: 0; padding: 16px; background: #f8faff; }
 .basis-grid dt { color: #526577; font-size: 13px; }
 .basis-grid small { font-size: 12px; }
@@ -68,7 +65,6 @@
 .cost-section { margin-top: 20px; }
 .cost-card.ui-card { padding: 32px; border-color: #dfe7f3; }
 .cost-intro { margin: 20px 0 10px; color: #526577; font-size: 14px; }
-.cost-notice { margin: 0; padding: 12px 14px; border-radius: 8px; background: #fff7e8; color: #874800; font-size: 13px; line-height: 1.6; }
 .cost-error { margin: 14px 0 0; color: var(--color-warning); font-size: 14px; }
 .cost-group { margin-top: 28px; }
 .cost-group > h3 { display: flex; gap: 9px; align-items: baseline; margin: 0 0 12px; font-size: 16px; }
@@ -82,7 +78,6 @@
 .custom-name input { width: 100%; height: 44px; padding: 8px 10px; border: 1px solid #8094a0; border-radius: 8px; background: #fff; color: #071d49; font-size: 14px; font-weight: 600; }
 .remove-item.ui-button { min-height: 44px; padding: 8px 12px; border-color: #d9e3f0; font-size: 13px; }
 .add-item.ui-button { width: 100%; margin-top: 10px; border-style: dashed; border-color: #a4b9d8; font-size: 13px; }
-.cost-item__reference { padding: 3px 7px; border-radius: 4px; background: #edf3fb; color: #345783; font-size: 11px; }
 .cost-item__note, .cost-item__edited { margin: 7px 0 0; color: #526577; font-size: 12px; }
 .cost-item__edited { color: #164b96; }
 .cost-item__calculation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(110px, 1.1fr); gap: 8px; align-items: end; margin-top: 14px; }
@@ -97,10 +92,8 @@
 .estimate-total__eyebrow { margin: 0 0 8px; color: #c6d9f3; font-size: 13px; }
 .estimate-total h2 { margin: 0; color: #fff; font-size: 18px; }
 .estimate-total__amount { margin: 18px 0 0; color: #fff; font-size: clamp(28px, 5vw, 38px); font-weight: 700; letter-spacing: -.04em; overflow-wrap: anywhere; }
-.estimate-total__notice { margin: 12px 0 0; color: #d7e4f6; font-size: 12px; line-height: 1.6; }
 .statement-section { margin-top: 20px; }
 .statement-card.ui-card { padding: 32px; border-color: #dfe7f3; }
-.statement-intro { margin: 20px 0 0; color: #526577; font-size: 14px; }
 .statement-group { margin-top: 25px; }
 .statement-group h3 { margin: 0 0 10px; color: #164b96; font-size: 13px; }
 .statement-group ul { margin: 0; padding: 0; list-style: none; }

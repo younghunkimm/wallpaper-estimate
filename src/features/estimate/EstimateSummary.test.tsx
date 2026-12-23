@@ -26,7 +26,6 @@ describe('예상 견적과 명세서', () => {
     expect(html).toContain('560,000원')
     expect(html).toContain('1,400,000원')
     expect(html).toContain('16 롤 × 35,000원')
-    expect(html).toContain('검토 중인 산출 기준과 참고 단가')
   })
 
   it('0원 기본 벽지·인건비·식대는 보이고 0원 부자재와 추가 항목은 숨긴다', () => {
