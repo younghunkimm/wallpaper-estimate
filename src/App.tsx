@@ -39,6 +39,7 @@ function App() {
   const { input, result } = draft
   const [error, setError] = useState('')
   const [costError, setCostError] = useState('')
+  const [costErrorField, setCostErrorField] = useState<{ itemId: string; field: EditableField } | null>(null)
 
   function updateInput<K extends keyof EstimateInput>(key: K, value: EstimateInput[K]) {
     setDraft((current) => ({ ...current, input: { ...current.input, [key]: value } }))
@@ -57,24 +58,30 @@ function App() {
     }
     setError('')
     setCostError('')
+    setCostErrorField(null)
     setDraft((current) => ({ ...current, result: outcome.estimate }))
   }
 
-  function applyCostOutcome(outcome: CalculationOutcome) {
+  function applyCostOutcome(outcome: CalculationOutcome, field: { itemId: string; field: EditableField } | null = null) {
     if (!outcome.ok) {
       setCostError(outcome.error)
+      setCostErrorField(field)
       return
     }
     setCostError('')
+    setCostErrorField(null)
     setDraft((current) => ({ ...current, result: outcome.estimate }))
   }
 
   function handleCostEdit(itemId: string, field: EditableField, value: string) {
-    if (result) applyCostOutcome(editEstimateItem(result, itemId, field, value))
+    if (result) applyCostOutcome(editEstimateItem(result, itemId, field, value), { itemId, field })
   }
 
   function handleAddItem(category: CustomCategory) {
-    if (result) applyCostOutcome(addCustomItem(result, category))
+    if (!result) return null
+    const outcome = addCustomItem(result, category)
+    applyCostOutcome(outcome)
+    return outcome.ok ? outcome.estimate.items.at(-1)?.id ?? null : null
   }
 
   function handleRenameItem(itemId: string, name: string) {
@@ -90,10 +97,12 @@ function App() {
     resetDraft()
     setError('')
     setCostError('')
+    setCostErrorField(null)
   }
 
   return (
     <>
+      <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="#main" aria-label="도배 견적, 본문으로 이동">
@@ -104,7 +113,7 @@ function App() {
         </div>
       </header>
 
-      <main id="main" className="page-shell">
+      <main id="main" className="page-shell" tabIndex={-1}>
         <div className="page-intro">
           <p className="eyebrow"><span /> 간편 견적 계산기</p>
           <h1>우리 집 도배 견적,<br /><span>얼마나 들까요?</span></h1>
@@ -124,7 +133,7 @@ function App() {
 
               <form className="estimate-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-group area-group">
-                  <TextField id="supply-area" label="공급 면적" unit="평" type="text" inputMode="decimal" placeholder="예: 32" value={input.supplyAreaPyeong} onChange={(event) => updateInput('supplyAreaPyeong', event.target.value)} />
+                  <TextField id="supply-area" label="공급 면적" unit="평" type="text" inputMode="decimal" placeholder="예: 32" value={input.supplyAreaPyeong} aria-invalid={error ? true : undefined} aria-describedby={error ? 'estimate-form-error' : undefined} onChange={(event) => updateInput('supplyAreaPyeong', event.target.value)} />
                   <span className="area-suffix" aria-hidden="true">평</span>
                 </div>
                 <div className="form-divider" />
@@ -139,7 +148,7 @@ function App() {
                   <RadioGroup label="벽지 등급 (메인)" name="wallpaper-grade" value={input.wallpaperGrade} onChange={(value) => updateInput('wallpaperGrade', value as WallpaperGrade)} options={wallpaperOptions} />
                   <div className="check-box"><Checkbox label="현재 거주 중 (짐 있음)" checked={input.occupied} onChange={(event) => updateInput('occupied', event.target.checked)} /></div>
                 </div>
-                {error && <p className="form-error" role="alert">{error}</p>}
+                {error && <p id="estimate-form-error" className="form-error" role="alert">{error}</p>}
                 <Button type="submit" className="submit-button">견적 산출하기 <ArrowRight size={18} aria-hidden="true" /></Button>
                 <Button variant="secondary" className="reset-button" onClick={handleReset}>견적 초기화</Button>
               </form>
@@ -157,7 +166,7 @@ function App() {
                     <div><dt>투입 인원 <small>({buildingNames[result.submittedInput.buildingType]}{result.submittedInput.occupied ? ', 짐 있음' : ''})</small></dt><dd>{result.basis.workers} <span>품</span></dd></div>
                   </dl>
                 </Card>
-                <EstimateEditor estimate={result} error={costError} onEdit={handleCostEdit} onAdd={handleAddItem} onRename={handleRenameItem} onRemove={handleRemoveItem} />
+                <EstimateEditor estimate={result} error={costError} errorField={costErrorField} onEdit={handleCostEdit} onAdd={handleAddItem} onRename={handleRenameItem} onRemove={handleRemoveItem} />
                 <EstimateSummary estimate={result} />
               </section>
             )}

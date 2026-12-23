@@ -21,4 +21,12 @@ describe('기본 시공 정보 화면', () => {
     expect(html).toContain('type="submit"')
     expect(html).not.toContain('견적 산출 근거')
   })
+
+  it('키보드 사용자가 본문으로 바로 이동할 수 있다', () => {
+    const html = renderToStaticMarkup(<App />)
+    expect(html).toContain('href="#main"')
+    expect(html).toContain('본문 바로가기')
+    expect(html).toContain('id="main"')
+    expect(html).toContain('tabindex="-1"')
+  })
 })
