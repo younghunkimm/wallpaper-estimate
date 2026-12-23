@@ -1,13 +1,73 @@
 @import "tailwindcss";
 
 :root {
-    font-family: Pretendard, "Noto Sans KR", sans-serif;
-    font-synthesis: none;
-    -webkit-font-smoothing: antialiased;
+  font-family: Pretendard, "Noto Sans KR", system-ui, sans-serif;
+  color: #17324d;
+  background: #f5f7f8;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+
+  --color-text: #17324d;
+  --color-muted: #526577;
+  --color-primary: #087f7a;
+  --color-primary-hover: #066b67;
+  --color-background: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-border: #d5dfe3;
+  --color-warning: #a64b00;
+  --color-focus: #075eaa;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
-    min-height: 100vh;
+  margin: 0;
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
