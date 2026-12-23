@@ -7,11 +7,12 @@ import { Checkbox } from './components/Checkbox'
 import { RadioGroup } from './components/RadioGroup'
 import { TextField } from './components/TextField'
 import { EstimateEditor } from './features/estimate/EstimateEditor'
-import { editEstimateItem } from './features/estimate/editEstimate'
-import type { EditableField } from './features/estimate/editEstimate'
+import { addCustomItem, editEstimateItem, removeCustomItem, renameCustomItem } from './features/estimate/editEstimate'
+import type { CustomCategory, EditableField } from './features/estimate/editEstimate'
 import { initialEstimateInput } from './types/estimate'
 import type { BuildingType, EstimateInput, EstimateResult, WallpaperGrade, WorkScope } from './types/estimate'
 import { calculateEstimate } from './utils/calculateEstimate'
+import type { CalculationOutcome } from './utils/calculateEstimate'
 import './App.css'
 
 const scopeOptions = [
@@ -58,15 +59,29 @@ function App() {
     setResult(outcome.estimate)
   }
 
-  function handleCostEdit(itemId: string, field: EditableField, value: string) {
-    if (!result) return
-    const outcome = editEstimateItem(result, itemId, field, value)
+  function applyCostOutcome(outcome: CalculationOutcome) {
     if (!outcome.ok) {
       setCostError(outcome.error)
       return
     }
     setCostError('')
     setResult(outcome.estimate)
+  }
+
+  function handleCostEdit(itemId: string, field: EditableField, value: string) {
+    if (result) applyCostOutcome(editEstimateItem(result, itemId, field, value))
+  }
+
+  function handleAddItem(category: CustomCategory) {
+    if (result) applyCostOutcome(addCustomItem(result, category))
+  }
+
+  function handleRenameItem(itemId: string, name: string) {
+    if (result) applyCostOutcome(renameCustomItem(result, itemId, name))
+  }
+
+  function handleRemoveItem(itemId: string) {
+    if (result) applyCostOutcome(removeCustomItem(result, itemId))
   }
 
   return (
@@ -131,7 +146,7 @@ function App() {
                     <div><dt>투입 인원 <small>({buildingNames[result.submittedInput.buildingType]}{result.submittedInput.occupied ? ', 짐 있음' : ''})</small></dt><dd>{result.basis.workers} <span>품</span></dd></div>
                   </dl>
                 </Card>
-                <EstimateEditor estimate={result} error={costError} onEdit={handleCostEdit} />
+                <EstimateEditor estimate={result} error={costError} onEdit={handleCostEdit} onAdd={handleAddItem} onRename={handleRenameItem} onRemove={handleRemoveItem} />
               </section>
             )}
           </section>
