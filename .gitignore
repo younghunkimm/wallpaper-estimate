@@ -87,15 +87,19 @@ CLAUDE.md
 .cursorrules
 
 # ==========================================
-# 내부 기획 및 설계 문서
+# 내부 기획 및 개발 문서
 # ==========================================
+/docs/internal/
+/docs/private/
+
+PROMPT.md
 REQUIREMENTS.md
 DESIGN.md
 PLAN.md
+PROGRESS.md
+DECISIONS.md
 TODO.md
 NOTES.md
-docs/private/
-docs/internal/
 
 # ==========================================
 # 참고 자료 및 디자인 원본
