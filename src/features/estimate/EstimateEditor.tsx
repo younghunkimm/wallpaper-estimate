@@ -4,6 +4,7 @@ import { Card } from '../../components/Card'
 import { prices } from '../../data/prices'
 import type { AdjustableNumber, EstimateItem, EstimateResult } from '../../types/estimate'
 import type { CustomCategory, EditableField } from './editEstimate'
+import { formatEstimateWon } from './formatEstimate'
 
 type EstimateEditorProps = {
   estimate: EstimateResult
@@ -20,7 +21,7 @@ function inputValue(value: AdjustableNumber) {
 
 function CostItem({ item, onEdit, onRename, onRemove }: { item: EstimateItem; onEdit: EstimateEditorProps['onEdit']; onRename: EstimateEditorProps['onRename']; onRemove: EstimateEditorProps['onRemove'] }) {
   const isReferencePrice = item.origin === 'automatic' && prices.some((price) => price.id === item.priceId && price.status === 'reference')
-  const amount = item.subtotalKrw?.toLocaleString('ko-KR', { maximumFractionDigits: 20 }) ?? '—'
+  const amount = formatEstimateWon(item.subtotalKrw)
   const fallbackName = item.category === 'wallpaper' ? '추가 벽지' : item.category === 'material' ? '추가 부자재' : '기타 항목'
   const accessibleName = item.name || fallbackName
 
@@ -41,7 +42,7 @@ function CostItem({ item, onEdit, onRename, onRemove }: { item: EstimateItem; on
         <span className="cost-operator" aria-hidden="true">×</span>
         <label className="cost-input"><span>단가 (원)</span><input aria-label={`${accessibleName} 단가`} type="text" inputMode="decimal" placeholder={item.origin === 'custom' ? '단가' : undefined} value={inputValue(item.unitPriceKrw)} onChange={(event) => onEdit(item.id, 'unitPriceKrw', event.target.value)} /></label>
         <span className="cost-equals" aria-hidden="true">=</span>
-        <div className="cost-subtotal"><span>항목 금액</span><strong aria-label={`${accessibleName} 금액`}>{amount}원</strong></div>
+        <div className="cost-subtotal"><span>항목 금액</span><strong aria-label={`${accessibleName} 금액`}>{amount}</strong></div>
       </div>
       {item.origin === 'automatic' && (item.quantity.manual !== null || item.unitPriceKrw.manual !== null) && <p className="cost-item__edited">직접 수정됨</p>}
     </div>

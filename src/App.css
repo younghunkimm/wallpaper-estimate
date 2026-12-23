@@ -87,6 +87,24 @@
 .cost-operator, .cost-equals { display: grid; height: 44px; place-items: center; color: #78908a; }
 .cost-subtotal { min-width: 0; text-align: right; }
 .cost-subtotal strong { display: block; min-height: 44px; padding: 10px 0; color: #17324d; font-size: 15px; overflow-wrap: anywhere; }
+.estimate-total { margin-top: 20px; padding: 30px 32px; border-radius: 12px; background: #173b43; color: #fff; }
+.estimate-total__eyebrow { margin: 0 0 8px; color: #b5d8ce; font-size: 13px; }
+.estimate-total h2 { margin: 0; color: #fff; font-size: 18px; }
+.estimate-total__amount { margin: 18px 0 0; color: #fff; font-size: clamp(28px, 5vw, 38px); font-weight: 700; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.estimate-total__notice { margin: 12px 0 0; color: #c6e0d8; font-size: 12px; line-height: 1.6; }
+.statement-section { margin-top: 20px; }
+.statement-card.ui-card { padding: 32px; border-color: #e3eae8; }
+.statement-intro { margin: 20px 0 0; color: #526577; font-size: 14px; }
+.statement-group { margin-top: 25px; }
+.statement-group h3 { margin: 0 0 10px; color: #08706b; font-size: 13px; }
+.statement-group ul { margin: 0; padding: 0; list-style: none; }
+.statement-item { padding: 12px 0; border-bottom: 1px solid #edf1f0; }
+.statement-item__top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; color: #17324d; font-size: 14px; }
+.statement-item__top span { min-width: 0; overflow-wrap: anywhere; }
+.statement-item__top strong { text-align: right; overflow-wrap: anywhere; }
+.statement-item p { margin: 5px 0 0; color: #526577; font-size: 12px; overflow-wrap: anywhere; }
+.statement-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 26px; padding-top: 18px; border-top: 2px solid #173b43; color: #17324d; font-weight: 700; }
+.statement-total strong { text-align: right; font-size: 20px; overflow-wrap: anywhere; }
 .site-footer { display: flex; justify-content: space-between; gap: 16px; width: min(100% - 40px, 1080px); margin: auto; padding: 24px 0 32px; border-top: 1px solid #dfe8e5; color: #708580; font-size: 12px; }
 .site-footer span:first-child { color: #526c68; font-weight: 700; }
 
@@ -96,7 +114,7 @@
   .page-shell { padding: 44px 0 64px; }
   .page-intro { margin-bottom: 28px; }
   .content-layout { grid-template-columns: minmax(0, 1fr); }
-  .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card { padding: 24px 20px; }
+  .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card, .estimate-total { padding: 24px 20px; }
   .guide-panel { padding: 24px 20px; }
   .guide-panel__icon { margin-bottom: 18px; }
 }

@@ -7,6 +7,7 @@ import { Checkbox } from './components/Checkbox'
 import { RadioGroup } from './components/RadioGroup'
 import { TextField } from './components/TextField'
 import { EstimateEditor } from './features/estimate/EstimateEditor'
+import { EstimateSummary } from './features/estimate/EstimateSummary'
 import { addCustomItem, editEstimateItem, removeCustomItem, renameCustomItem } from './features/estimate/editEstimate'
 import type { CustomCategory, EditableField } from './features/estimate/editEstimate'
 import { initialEstimateInput } from './types/estimate'
@@ -147,6 +148,7 @@ function App() {
                   </dl>
                 </Card>
                 <EstimateEditor estimate={result} error={costError} onEdit={handleCostEdit} onAdd={handleAddItem} onRename={handleRenameItem} onRemove={handleRemoveItem} />
+                <EstimateSummary estimate={result} />
               </section>
             )}
           </section>
