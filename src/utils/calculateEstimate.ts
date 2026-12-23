@@ -80,8 +80,28 @@ function automaticItem(price: PriceItem, quantity: number): EstimateItem {
   }
 }
 
-/** 현재 수동 수량과 단가로 소계와 합계를 다시 계산한다. */
-export function recalculateEstimate(estimate: EstimateResult): CalculationOutcome {
+/** 입력된 십진수를 정확하게 곱하고 항목별로 0.5원부터 올림한다. */
+function roundedProduct(quantity: AdjustableNumber, price: AdjustableNumber): number {
+  function decimal(field: AdjustableNumber): { digits: bigint; scale: number } {
+    const text = field.manual?.input.trim() || (field.manual ? '0' : String(field.automatic))
+    const [coefficient, exponent = '0'] = text.toLowerCase().split('e')
+    const [whole, fraction = ''] = coefficient.split('.')
+    let digits = BigInt((whole + fraction) || '0')
+    let scale = fraction.length - Number(exponent)
+    if (scale < 0) { digits *= 10n ** BigInt(-scale); scale = 0 }
+    return { digits, scale }
+  }
+  const left = decimal(quantity)
+  const right = decimal(price)
+  const digits = (left.digits * right.digits).toString()
+  const scale = left.scale + right.scale
+  const split = digits.length - scale
+  let rounded = split > 0 ? BigInt(digits.slice(0, split)) : 0n
+  if (scale > 0 && split >= 0 && digits[split] >= '5') rounded += 1n
+  return rounded > BigInt(Number.MAX_SAFE_INTEGER) ? Infinity : Number(rounded)
+}
+
+function calculateItems(estimate: EstimateResult, legacy: boolean): CalculationOutcome {
   let total = 0
   const items: EstimateItem[] = []
   const referencePriceIds = new Set<string>()
@@ -104,7 +124,7 @@ export function recalculateEstimate(estimate: EstimateResult): CalculationOutcom
     if (!quantity.ok) return quantity
     if (!unitPrice.ok) return unitPrice
 
-    const subtotal = quantity.value * unitPrice.value
+    const subtotal = legacy ? quantity.value * unitPrice.value : roundedProduct(item.quantity, item.unitPriceKrw)
     if (!Number.isFinite(subtotal) || subtotal > Number.MAX_SAFE_INTEGER) {
       return { ok: false, error: '항목 금액이 계산 가능한 범위를 벗어났습니다.' }
     }
@@ -128,6 +148,16 @@ export function recalculateEstimate(estimate: EstimateResult): CalculationOutcom
     policyStatus: 'provisional',
     referencePriceIds: [...referencePriceIds],
   }
+}
+
+/** 현재 수동 수량과 단가로 항목별 원 단위 반올림 후 합산한다. */
+export function recalculateEstimate(estimate: EstimateResult): CalculationOutcome {
+  return calculateItems(estimate, false)
+}
+
+/** 버전 1 저장 견적의 무결성 검증에만 기존 계산 방식을 사용한다. */
+export function recalculateLegacyEstimate(estimate: EstimateResult): CalculationOutcome {
+  return calculateItems(estimate, true)
 }
 
 /** 입력 상태로 기본 견적을 다시 산출하며 기존 사용자 추가 행은 보존한다. */

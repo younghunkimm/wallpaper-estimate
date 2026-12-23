@@ -29,7 +29,7 @@ export function EstimateSummary({ estimate }: { estimate: EstimateResult }) {
       <section className="statement-section" aria-labelledby="statement-title">
         <Card className="statement-card">
           <div className="basis-heading"><span className="heading-icon"><ClipboardList size={20} aria-hidden="true" /></span><div><p className="section-kicker">견적 내역</p><h2 id="statement-title">견적 상세 명세서</h2></div></div>
-          <p className="statement-intro">입력하신 수량과 단가를 기준으로 계산했습니다.</p>
+          <p className="statement-intro">각 항목 금액을 원 단위로 반올림한 뒤 합산합니다.</p>
           {groups.map((group) => (
             <div className="statement-group" key={group.title}>
               <h3>{group.title}</h3>

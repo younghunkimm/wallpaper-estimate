@@ -1,10 +1,10 @@
 import { prices } from '../../data/prices'
 import { initialEstimateInput } from '../../types/estimate'
 import type { AdjustableNumber, EstimateDraft, EstimateInput, EstimateItem, EstimateResult } from '../../types/estimate'
-import { recalculateEstimate } from '../../utils/calculateEstimate'
+import { recalculateEstimate, recalculateLegacyEstimate } from '../../utils/calculateEstimate'
 
 export const DRAFT_STORAGE_KEY = 'wallpaper-estimate:draft'
-const STORAGE_VERSION = 1
+const STORAGE_VERSION = 2
 type StorageProvider = () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 const browserStorage: StorageProvider = () => window.localStorage
 
@@ -42,7 +42,7 @@ function isItem(value: unknown): value is EstimateItem {
   return prices.some((price) => price.id === value.priceId && price.category === value.category)
 }
 
-function isResult(value: unknown): value is EstimateResult {
+function isResult(value: unknown, version: number): value is EstimateResult {
   if (!isRecord(value) || !isInput(value.submittedInput) || !isRecord(value.basis) ||
     value.basis.workScope !== value.submittedInput.workScope || !isSafeNumber(value.basis.workAreaPyeong) ||
     value.basis.workAreaPyeong === 0 || !isSafeNumber(value.basis.wallpaperRolls) || value.basis.wallpaperRolls === 0 ||
@@ -55,12 +55,12 @@ function isResult(value: unknown): value is EstimateResult {
   const automaticIds = value.items.filter((item: EstimateItem) => item.origin === 'automatic').map((item: EstimateItem) => item.id)
   if (automaticIds.length !== expected.length || expected.some((id) => !automaticIds.includes(id))) return false
   const result = value as unknown as EstimateResult
-  const recalculated = recalculateEstimate(result)
+  const recalculated = version === 1 ? recalculateLegacyEstimate(result) : recalculateEstimate(result)
   return recalculated.ok && recalculated.estimate.totalKrw === result.totalKrw &&
     recalculated.estimate.items.every((item, index) => item.subtotalKrw === result.items[index].subtotalKrw)
 }
 
-export type DraftLoad = { draft: EstimateDraft; issue: 'none' | 'unavailable' | 'invalid' | 'version' }
+export type DraftLoad = { draft: EstimateDraft; issue: 'none' | 'unavailable' | 'invalid' | 'version'; needsMigration?: boolean }
 
 export function readStoredDraft(storage: StorageProvider = browserStorage): DraftLoad {
   let raw: string | null
@@ -69,11 +69,20 @@ export function readStoredDraft(storage: StorageProvider = browserStorage): Draf
   try {
     const saved: unknown = JSON.parse(raw)
     if (!isRecord(saved)) return { draft: emptyDraft(), issue: 'invalid' }
-    if (saved.version !== STORAGE_VERSION) return { draft: emptyDraft(), issue: 'version' }
-    if (!isRecord(saved.draft) || !isInput(saved.draft.input) || !(saved.draft.result === null || isResult(saved.draft.result))) {
+    if (saved.version !== 1 && saved.version !== STORAGE_VERSION) return { draft: emptyDraft(), issue: 'version' }
+    if (!isRecord(saved.draft) || !isInput(saved.draft.input) || !(saved.draft.result === null || isResult(saved.draft.result, saved.version))) {
       return { draft: emptyDraft(), issue: 'invalid' }
     }
-    return { draft: saved.draft as unknown as EstimateDraft, issue: 'none' }
+    const draft = saved.draft as unknown as EstimateDraft
+    if (saved.version === 1) {
+      if (draft.result !== null) {
+        const migrated = recalculateEstimate(draft.result)
+        if (!migrated.ok) return { draft: emptyDraft(), issue: 'invalid' }
+        draft.result = migrated.estimate
+      }
+      return { draft, issue: 'none', needsMigration: true }
+    }
+    return { draft, issue: 'none' }
   } catch {
     return { draft: emptyDraft(), issue: 'invalid' }
   }

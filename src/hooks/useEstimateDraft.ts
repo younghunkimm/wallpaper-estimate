@@ -17,7 +17,7 @@ export function useEstimateDraft() {
   const [draft, setDraft] = useState<EstimateDraft>(loaded.draft)
   const [blocked, setBlocked] = useState(loaded.issue !== 'none')
   const [storageWarning, setStorageWarning] = useState(issueMessages[loaded.issue])
-  const lastSaved = useRef(JSON.stringify(loaded.draft))
+  const lastSaved = useRef(loaded.needsMigration ? '' : JSON.stringify(loaded.draft))
 
   useEffect(() => {
     if (blocked) return
