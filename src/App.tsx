@@ -1,120 +1,141 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import type { FormEvent } from 'react'
+import { ArrowDown, ArrowRight, Check, House, Layers3, Ruler, Sparkles } from 'lucide-react'
+import { Button } from './components/Button'
+import { Card } from './components/Card'
+import { Checkbox } from './components/Checkbox'
+import { RadioGroup } from './components/RadioGroup'
+import { TextField } from './components/TextField'
+import { initialEstimateInput } from './types/estimate'
+import type { BuildingType, EstimateInput, EstimateResult, WallpaperGrade, WorkScope } from './types/estimate'
+import { calculateEstimate } from './utils/calculateEstimate'
 import './App.css'
 
+const scopeOptions = [
+  { value: 'all', label: '전체 시공 (벽면 + 천장)' },
+  { value: 'walls', label: '벽면만 시공' },
+  { value: 'ceiling', label: '천장만 시공' },
+]
+const buildingOptions = [
+  { value: 'apartment', label: '아파트 (표준)' },
+  { value: 'villa_house', label: '빌라/주택 (인건비 10% 할증)' },
+  { value: 'studio_officetel', label: '원룸/오피스텔 (최소 1품)' },
+]
+const wallpaperOptions = [
+  { value: 'silk', label: '실크 벽지 (고급)' },
+  { value: 'wide_paper', label: '광폭 합지 (가성비)' },
+  { value: 'narrow_paper', label: '소폭 합지 (저렴)' },
+]
+const scopeNames: Record<WorkScope, string> = { all: '전체', walls: '벽면', ceiling: '천장' }
+const buildingNames: Record<BuildingType, string> = { apartment: '아파트', villa_house: '빌라/주택', studio_officetel: '원룸/오피스텔' }
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [input, setInput] = useState<EstimateInput>({ ...initialEstimateInput })
+  const [result, setResult] = useState<EstimateResult | null>(null)
+  const [error, setError] = useState('')
+
+  function updateInput<K extends keyof EstimateInput>(key: K, value: EstimateInput[K]) {
+    setInput((current) => ({ ...current, [key]: value }))
+    setError('')
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const area = input.supplyAreaPyeong.trim()
+    // 참고 화면에서는 빈 값, 0, 음수에 대해 기존 결과를 유지한다.
+    if (area === '' || (Number.isFinite(Number(area)) && Number(area) <= 0)) return
+    const outcome = calculateEstimate(input, result?.items)
+    if (!outcome.ok) {
+      setError(outcome.error)
+      return
+    }
+    setError('')
+    setResult(outcome.estimate)
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <header className="site-header">
+        <div className="site-header__inner">
+          <a className="brand" href="#main" aria-label="도배 견적, 본문으로 이동">
+            <span className="brand__icon"><House size={19} strokeWidth={2.2} aria-hidden="true" /></span>
+            <span>도배<span className="brand__accent">견적</span></span>
+          </a>
+          <span className="header-note">우리 집 도배, 차근차근 준비하기</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <main id="main" className="page-shell">
+        <div className="page-intro">
+          <p className="eyebrow"><span /> 간편 견적 계산기</p>
+          <h1>우리 집 도배 견적,<br /><span>얼마나 들까요?</span></h1>
+          <p className="page-intro__description">시공 정보를 입력하고 필요한 도배 견적을 확인해 보세요.</p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <div className="content-layout">
+          <section aria-labelledby="form-title" className="form-section">
+            <Card className="estimate-card">
+              <div className="card-heading">
+                <div className="heading-icon"><Ruler size={21} aria-hidden="true" /></div>
+                <div><p className="section-kicker">시작하기</p><h2 id="form-title">시공 정보 입력</h2></div>
+              </div>
+              <p className="card-description">공간과 시공 조건을 선택해 주세요.</p>
+
+              <form className="estimate-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-group area-group">
+                  <TextField id="supply-area" label="공급 면적" unit="평" type="text" inputMode="decimal" placeholder="예: 32" value={input.supplyAreaPyeong} onChange={(event) => updateInput('supplyAreaPyeong', event.target.value)} />
+                  <span className="area-suffix" aria-hidden="true">평</span>
+                </div>
+                <div className="form-divider" />
+                <div className="form-group">
+                  <RadioGroup label="시공 범위" name="work-scope" value={input.workScope} onChange={(value) => updateInput('workScope', value as WorkScope)} options={scopeOptions} />
+                  <div className="check-box"><Checkbox label="발코니 확장형 (면적 증가)" checked={input.balconyExtended} onChange={(event) => updateInput('balconyExtended', event.target.checked)} /></div>
+                </div>
+                <div className="form-divider" />
+                <div className="form-group"><RadioGroup label="건물 형태" name="building-type" value={input.buildingType} onChange={(value) => updateInput('buildingType', value as BuildingType)} options={buildingOptions} /></div>
+                <div className="form-divider" />
+                <div className="form-group">
+                  <RadioGroup label="벽지 등급 (메인)" name="wallpaper-grade" value={input.wallpaperGrade} onChange={(value) => updateInput('wallpaperGrade', value as WallpaperGrade)} options={wallpaperOptions} />
+                  <div className="check-box"><Checkbox label="현재 거주 중 (짐 있음)" checked={input.occupied} onChange={(event) => updateInput('occupied', event.target.checked)} /></div>
+                </div>
+                {error && <p className="form-error" role="alert">{error}</p>}
+                <Button type="submit" className="submit-button">견적 산출하기 <ArrowRight size={18} aria-hidden="true" /></Button>
+              </form>
+            </Card>
+            {result && (
+              <section className="result-section" aria-labelledby="basis-title" aria-live="polite">
+                <div className="result-lead"><ArrowDown size={16} aria-hidden="true" /> 입력하신 조건의 산출 결과입니다</div>
+                <Card className="basis-card">
+                  <div className="basis-heading"><span className="heading-icon"><Layers3 size={20} aria-hidden="true" /></span><div><p className="section-kicker">산출 결과</p><h2 id="basis-title">견적 산출 근거</h2></div></div>
+                  <p className="basis-notice">아래 수량은 검토 중인 임시 산출 기준을 적용한 참고값입니다.</p>
+                  <dl className="basis-grid">
+                    <div><dt>시공 범위</dt><dd>{scopeNames[result.basis.workScope]}</dd></div>
+                    <div><dt>산출 면적 {result.submittedInput.balconyExtended && <small>(확장 포함)</small>}</dt><dd>{result.basis.workAreaPyeong?.toFixed(1)} <span>평</span></dd></div>
+                    <div><dt>도배지 소요 <small>(메인)</small></dt><dd>{result.basis.wallpaperRolls} <span>롤</span></dd></div>
+                    <div><dt>투입 인원 <small>({buildingNames[result.submittedInput.buildingType]}{result.submittedInput.occupied ? ', 짐 있음' : ''})</small></dt><dd>{result.basis.workers} <span>품</span></dd></div>
+                  </dl>
+                </Card>
+              </section>
+            )}
+          </section>
+
+          <aside className="guide-panel" aria-label="견적 안내">
+            <div className="guide-panel__icon"><Sparkles size={23} aria-hidden="true" /></div>
+            <p className="guide-panel__eyebrow">견적 준비</p>
+            <h2>더 편하게 시작하는<br />우리 집 도배</h2>
+            <p className="guide-panel__text">공급 면적과 시공 조건을 선택하면 필요한 시공량을 살펴볼 수 있어요.</p>
+            <div className="guide-rule" />
+            <ul className="guide-list">
+              <li><Check size={16} aria-hidden="true" /> 시공할 공간의 공급 면적 확인</li>
+              <li><Check size={16} aria-hidden="true" /> 원하는 시공 범위와 벽지 선택</li>
+              <li><Check size={16} aria-hidden="true" /> 거주 및 발코니 확장 여부 확인</li>
+            </ul>
+            <p className="guide-footnote">산출 기준은 검토 중이며 실제 시공 조건에 따라 달라질 수 있습니다.</p>
+          </aside>
+        </div>
+
+      </main>
+      <footer className="site-footer"><span>도배견적</span><span>우리 집을 위한 차분한 시작</span></footer>
     </>
   )
 }
