@@ -3,13 +3,13 @@
 .skip-link:focus { transform: translateY(0); }
 
 .site-header { background: var(--color-surface); border-bottom: 1px solid #e2e8f2; }
-.site-header__inner { width: min(100% - 40px, 1080px); height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.site-header__inner { width: min(100% - 40px, 756px); height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: #071d49; font-size: 19px; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
 .brand__icon { width: 44px; height: 44px; display: block; flex: none; border-radius: 10px; object-fit: cover; }
 .brand__accent { color: #164b96; }
 .header-note { color: #52627c; font-size: 13px; }
 
-.page-shell { width: min(100% - 40px, 1080px); margin: 0 auto; padding: 64px 0 96px; }
+.page-shell { width: min(100% - 40px, 756px); margin: 0 auto; padding: 64px 0 96px; }
 .page-intro { margin-bottom: 38px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 15px; color: #164b96; font-size: 13px; font-weight: 700; letter-spacing: .03em; }
 .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #ffb600; }
@@ -17,7 +17,6 @@
 .page-intro h1 span { color: #164b96; }
 .page-intro__description { margin: 16px 0 0; color: #526577; font-size: 16px; }
 
-.content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 24px; }
 .estimate-card.ui-card { padding: 32px; border-color: #dfe7f3; box-shadow: 0 8px 30px #071d4908; }
 .card-heading, .basis-heading { display: flex; align-items: center; gap: 13px; }
 .heading-icon { width: 43px; height: 43px; display: grid; place-items: center; flex: none; border-radius: 12px; background: #e8effb; color: #164b96; }
@@ -42,16 +41,6 @@
 .reset-button.ui-button { width: 100%; margin-top: -12px; border-color: #d7e1f0; font-size: 14px; }
 .storage-warning { margin: -8px 0 24px; padding: 12px 14px; border-radius: 8px; background: #fff7e8; color: #874800; font-size: 13px; line-height: 1.6; }
 .form-error { margin: 0; color: var(--color-warning); font-size: 14px; }
-
-.guide-panel { padding: 29px 26px; border: 1px solid #dbe6f6; border-radius: 12px; background: #eef4fd; }
-.guide-panel__icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 30px; border-radius: 12px; background: #dce9fb; color: #164b96; }
-.guide-panel__eyebrow { margin: 0 0 9px; color: #214d8d; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-.guide-panel h2 { margin: 0; font-size: 21px; line-height: 1.4; letter-spacing: -.05em; }
-.guide-panel__text { margin: 14px 0 0; color: #52627c; font-size: 14px; line-height: 1.7; }
-.guide-rule { height: 1px; margin: 25px 0; background: #ceddf1; }
-.guide-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; color: #304b70; font-size: 13px; }
-.guide-list li { display: flex; align-items: flex-start; gap: 8px; }
-.guide-list svg { flex: none; color: #164b96; }
 
 .result-section { max-width: 756px; margin-top: 32px; }
 .result-lead { display: flex; align-items: center; gap: 7px; margin-bottom: 12px; color: #526577; font-size: 13px; }
@@ -104,12 +93,8 @@
 .statement-item p { margin: 5px 0 0; color: #526577; font-size: 12px; overflow-wrap: anywhere; }
 .statement-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 26px; padding-top: 18px; border-top: 2px solid #071d49; color: #071d49; font-weight: 700; }
 .statement-total strong { text-align: right; font-size: 20px; overflow-wrap: anywhere; }
-.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; width: min(100% - 40px, 1080px); margin: auto; padding: 24px 0 32px; border-top: 1px solid #dfe7f2; color: #526577; font-size: 12px; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; width: min(100% - 40px, 756px); margin: auto; padding: 24px 0 32px; border-top: 1px solid #dfe7f2; color: #526577; font-size: 12px; }
 .site-footer span:first-child { color: #52627c; font-weight: 700; }
-
-@media (max-width: 900px) {
-  .content-layout { grid-template-columns: minmax(0, 1fr); }
-}
 
 @media (max-width: 760px) {
   .site-header__inner { height: 64px; }
@@ -117,8 +102,6 @@
   .page-shell { padding: 44px 0 64px; }
   .page-intro { margin-bottom: 28px; }
   .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card, .estimate-total { padding: 24px 20px; }
-  .guide-panel { padding: 24px 20px; }
-  .guide-panel__icon { margin-bottom: 18px; }
   .cost-input input, .custom-name input { font-size: 16px; }
 }
 

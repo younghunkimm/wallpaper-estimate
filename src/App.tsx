@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowDown, ArrowRight, Check, Layers3, Ruler, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, Layers3, Ruler } from 'lucide-react'
 import { Button } from './components/Button'
 import { Card } from './components/Card'
 import { Checkbox } from './components/Checkbox'
@@ -105,9 +105,9 @@ function App() {
       <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="#main" aria-label="도배 견적, 본문으로 이동">
+          <a className="brand" href="#main" aria-label="부산정직한도배, 본문으로 이동">
             <img className="brand__icon" src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
-            <span>도배<span className="brand__accent">견적</span></span>
+            <span>부산<span className="brand__accent">정직한도배</span></span>
           </a>
           <span className="header-note">우리 집 도배, 차근차근 준비하기</span>
         </div>
@@ -170,22 +170,10 @@ function App() {
             )}
           </section>
 
-          <aside className="guide-panel" aria-label="견적 안내">
-            <div className="guide-panel__icon"><Sparkles size={23} aria-hidden="true" /></div>
-            <p className="guide-panel__eyebrow">견적 준비</p>
-            <h2>더 편하게 시작하는<br />우리 집 도배</h2>
-            <p className="guide-panel__text">공급 면적과 시공 조건을 선택하면 필요한 시공량을 살펴볼 수 있어요.</p>
-            <div className="guide-rule" />
-            <ul className="guide-list">
-              <li><Check size={16} aria-hidden="true" /> 시공할 공간의 공급 면적 확인</li>
-              <li><Check size={16} aria-hidden="true" /> 원하는 시공 범위와 벽지 선택</li>
-              <li><Check size={16} aria-hidden="true" /> 거주 및 발코니 확장 여부 확인</li>
-            </ul>
-          </aside>
         </div>
 
       </main>
-      <footer className="site-footer"><span>도배견적</span><span>우리 집을 위한 차분한 시작</span></footer>
+      <footer className="site-footer"><span>부산정직한도배</span><span>우리 집을 위한 차분한 시작</span></footer>
     </>
   )
 }
