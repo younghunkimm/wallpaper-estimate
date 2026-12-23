@@ -10,8 +10,8 @@ import { EstimateEditor } from './features/estimate/EstimateEditor'
 import { EstimateSummary } from './features/estimate/EstimateSummary'
 import { addCustomItem, editEstimateItem, removeCustomItem, renameCustomItem } from './features/estimate/editEstimate'
 import type { CustomCategory, EditableField } from './features/estimate/editEstimate'
-import { initialEstimateInput } from './types/estimate'
-import type { BuildingType, EstimateInput, EstimateResult, WallpaperGrade, WorkScope } from './types/estimate'
+import { useEstimateDraft } from './hooks/useEstimateDraft'
+import type { BuildingType, EstimateInput, WallpaperGrade, WorkScope } from './types/estimate'
 import { calculateEstimate } from './utils/calculateEstimate'
 import type { CalculationOutcome } from './utils/calculateEstimate'
 import './App.css'
@@ -35,13 +35,13 @@ const scopeNames: Record<WorkScope, string> = { all: '전체', walls: '벽면', 
 const buildingNames: Record<BuildingType, string> = { apartment: '아파트', villa_house: '빌라/주택', studio_officetel: '원룸/오피스텔' }
 
 function App() {
-  const [input, setInput] = useState<EstimateInput>({ ...initialEstimateInput })
-  const [result, setResult] = useState<EstimateResult | null>(null)
+  const { draft, setDraft, storageWarning, resetDraft } = useEstimateDraft()
+  const { input, result } = draft
   const [error, setError] = useState('')
   const [costError, setCostError] = useState('')
 
   function updateInput<K extends keyof EstimateInput>(key: K, value: EstimateInput[K]) {
-    setInput((current) => ({ ...current, [key]: value }))
+    setDraft((current) => ({ ...current, input: { ...current.input, [key]: value } }))
     setError('')
   }
 
@@ -57,7 +57,7 @@ function App() {
     }
     setError('')
     setCostError('')
-    setResult(outcome.estimate)
+    setDraft((current) => ({ ...current, result: outcome.estimate }))
   }
 
   function applyCostOutcome(outcome: CalculationOutcome) {
@@ -66,7 +66,7 @@ function App() {
       return
     }
     setCostError('')
-    setResult(outcome.estimate)
+    setDraft((current) => ({ ...current, result: outcome.estimate }))
   }
 
   function handleCostEdit(itemId: string, field: EditableField, value: string) {
@@ -83,6 +83,13 @@ function App() {
 
   function handleRemoveItem(itemId: string) {
     if (result) applyCostOutcome(removeCustomItem(result, itemId))
+  }
+
+  function handleReset() {
+    if (!window.confirm('입력 내용과 견적을 모두 초기화할까요?')) return
+    resetDraft()
+    setError('')
+    setCostError('')
   }
 
   return (
@@ -112,6 +119,8 @@ function App() {
                 <div><p className="section-kicker">시작하기</p><h2 id="form-title">시공 정보 입력</h2></div>
               </div>
               <p className="card-description">공간과 시공 조건을 선택해 주세요.</p>
+              <p className="storage-info">{storageWarning ? '자동 저장 상태는 아래 안내를 확인해 주세요.' : '작성 내용은 이 브라우저에 자동 저장됩니다.'}</p>
+              {storageWarning && <p className="storage-warning" role="alert">{storageWarning}</p>}
 
               <form className="estimate-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-group area-group">
@@ -132,6 +141,7 @@ function App() {
                 </div>
                 {error && <p className="form-error" role="alert">{error}</p>}
                 <Button type="submit" className="submit-button">견적 산출하기 <ArrowRight size={18} aria-hidden="true" /></Button>
+                <Button variant="secondary" className="reset-button" onClick={handleReset}>견적 초기화</Button>
               </form>
             </Card>
             {result && (

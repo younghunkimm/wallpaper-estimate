@@ -22,6 +22,7 @@
 .section-kicker { margin: 0 0 3px; color: #087f7a; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
 .card-heading h2, .basis-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
 .card-description { margin: 20px 0 30px; color: #526577; font-size: 14px; }
+.storage-info { margin: -18px 0 24px; color: #526577; font-size: 12px; }
 .estimate-form { display: flex; flex-direction: column; gap: 24px; }
 .form-divider { height: 1px; background: #edf1f0; }
 .form-group .ui-field__label { margin-bottom: 12px; font-size: 15px; }
@@ -37,6 +38,8 @@
 .check-box .ui-choice { width: 100%; min-height: 48px; font-size: 14px; }
 .check-box .ui-choice input { width: 18px; height: 18px; }
 .submit-button.ui-button { width: 100%; min-height: 54px; margin-top: 2px; }
+.reset-button.ui-button { width: 100%; margin-top: -12px; border-color: #d5e1dd; font-size: 14px; }
+.storage-warning { margin: -8px 0 24px; padding: 12px 14px; border-radius: 8px; background: #fff7e8; color: #874800; font-size: 13px; line-height: 1.6; }
 .form-error { margin: 0; color: var(--color-warning); font-size: 14px; }
 
 .guide-panel { padding: 29px 26px; border: 1px solid #dcece5; border-radius: 12px; background: #eaf5ef; }
