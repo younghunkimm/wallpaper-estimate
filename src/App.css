@@ -15,7 +15,7 @@
 .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #ffb600; }
 .page-intro h1 { margin: 0; font-size: clamp(28px, 4vw, 32px); line-height: 1.23; letter-spacing: -.055em; }
 .page-intro h1 span { color: #164b96; }
-.page-intro__description { margin: 16px 0 0; color: #526577; font-size: 16px; }
+.page-intro__description { margin: 16px 0 0; color: #526577; font-size: 12px; }
 
 .estimate-card.ui-card { padding: 32px; border-color: #dfe7f3; box-shadow: 0 8px 30px #071d4908; }
 .card-heading, .basis-heading { display: flex; align-items: center; gap: 13px; }
@@ -172,7 +172,7 @@ body { background: #eaf7ff; }
   .page-intro__title { gap: 7px; }
   .page-intro__title img { width: 48px; height: 48px; }
   .page-intro h1 { font-size: clamp(21px, 6vw, 27px); }
-  .page-intro__description { font-size: 13px; line-height: 1.45; }
+  .page-intro__description { line-height: 1.45; }
   .eyebrow { font-size: 12px; margin-bottom: 14px; }
   .page-intro__installer { width: 180px; }
   .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card { padding: 16px; }
@@ -184,12 +184,12 @@ body { background: #eaf7ff; }
   .header-note { font-size: 11px; }
   .page-intro__title img { width: 30px; height: 30px; }
   .page-intro h1 { font-size: 25px; }
-  .page-intro__description { font-size: 12px; }
+  .page-intro__description { font-size: 10px; }
   .page-intro__description span { display: block; margin-top: 1px; }
   .page-intro__installer { width: 35%; min-width: 145px; bottom: 22px; right: -20px; }
 }
 @media (max-width: 370px) {
-.page-intro__installer { width: 40%; min-width: auto; }
+  .page-intro__installer { width: 40%; min-width: auto; }
 }
 html { overflow-x: clip; }
 @media (max-width: 620px) {
