@@ -110,7 +110,7 @@ function App() {
             <img className="brand__icon" src={`${import.meta.env.BASE_URL}brand.ico`} alt="" />
             <span>부산정직한도배</span>
           </a>
-          {externalLinks.guide ? <a className="header-note" href={externalLinks.guide} target="_blank" rel="noopener noreferrer">시공 데이터 기반 견적 솔루션</a> : <span className="header-note">시공 데이터 기반 견적 솔루션</span>}
+          {externalLinks.guide ? <a className="header-note" href={externalLinks.guide} target="_blank" rel="noopener noreferrer">현장 견적 솔루션</a> : <span className="header-note">현장 견적 솔루션</span>}
         </div>
       </header>
 
