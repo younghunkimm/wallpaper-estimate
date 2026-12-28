@@ -26,7 +26,7 @@ describe('기본 시공 정보 화면', () => {
     const html = renderToStaticMarkup(<App />)
     expect(html).toContain('href="https://talk.naver.com/profile/wfd8qn6/form/1"')
     expect(html).toContain('target="_blank"')
-    expect(html).toMatch(/<span class="header-note">시공 데이터 기반 견적 솔루션<\/span>/)
+    expect(html).toMatch(/<span class="header-note">현장 견적 솔루션<\/span>/)
     expect(html).toMatch(/<span class="overview-link" aria-disabled="true">/)
   })
 
