@@ -165,7 +165,7 @@ body { background: #eaf7ff; }
 @media (max-width: 620px) {
   .site-header__inner { min-height: 40px; padding: 4px 0; }
   .header-note { display: block; max-width: 45%; font-size: 12px; line-height: 1.35; }
-  .brand { font-size: 16px; }
+  .brand { font-size: 16px; gap: 2px; }
   .brand__icon { width: 32px; height: 32px; }
   .page-intro { min-height: 210px; padding: 28px 0 54px; }
   .page-intro__content { width: 72%; }
@@ -200,6 +200,19 @@ html { overflow-x: clip; }
 
 /* 2차 결과 화면 개선 */
 @media (max-width: 620px) {
+  .estimate-card.ui-card { padding: 12px; }
+  .card-heading { padding: 8px 12px; }
+  .card-description { margin: 10px 0 14px; }
+  .estimate-form { gap: 10px; }
+  .form-group .ui-field__label { margin-bottom: 7px; }
+  .area-group .ui-field__input { height: 44px; }
+  .area-suffix { bottom: 10px; }
+  .estimate-form .ui-radio-group__options { gap: 6px; }
+  .estimate-form .ui-radio-group .ui-choice { min-height: 44px; padding: 7px 11px; }
+  .check-box { margin-top: 8px; }
+  .check-box .ui-choice { min-height: 44px; }
+  .submit-button.ui-button { min-height: 48px; margin-top: 2px; }
+  .reset-button.ui-button, .overview-link { margin-top: -4px; }
   .result-section { margin-top: 20px; }
   .result-lead { margin-bottom: 8px; }
   .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card { padding: 12px; }
