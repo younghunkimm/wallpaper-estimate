@@ -208,13 +208,13 @@ html { overflow-x: clip; }
   .card-description { margin: 10px 0 14px; }
   .estimate-form { gap: 10px; }
   .form-group .ui-field__label { margin-bottom: 7px; }
-  .area-group .ui-field__input { height: 44px; }
-  .area-suffix { bottom: 10px; }
+  .area-group .ui-field__input { height: 36px; min-height: auto; }
+  .area-suffix { bottom: 7px; }
   .estimate-form .ui-radio-group__options { gap: 6px; }
-  .estimate-form .ui-radio-group .ui-choice { min-height: 44px; padding: 7px 11px; }
+  .estimate-form .ui-radio-group .ui-choice { min-height: 30px; padding: 7px 11px; }
   .check-box { margin-top: 8px; }
-  .check-box .ui-choice { min-height: 44px; }
-  .submit-button.ui-button { min-height: 48px; margin-top: 2px; }
+  .check-box .ui-choice { min-height: 36px; }
+  .submit-button.ui-button { min-height: 44px; margin-top: 2px; }
   .reset-button.ui-button, .overview-link { margin-top: -4px; }
   .result-section { margin-top: 20px; }
   .result-lead { margin-bottom: 8px; }
