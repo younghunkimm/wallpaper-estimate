@@ -129,7 +129,7 @@ body { background: #eaf7ff; }
 .eyebrow { color: #fff; margin-bottom: 20px; letter-spacing: 0; }
 .page-intro__title { display: flex; align-items: center; gap: 12px; }
 .page-intro__title img { width: 70px; height: 70px; object-fit: contain; flex: none; }
-.page-intro h1 { color: #fff; font-size: clamp(25px, 4vw, 36px); }
+.page-intro h1 { color: #fff; font-size: 36px; }
 .page-intro__description { color: #fff; margin-top: 14px; font-weight: 600; }
 .page-intro__installer { position: absolute; right: 0; bottom: 0; width: 230px; height: 100%; object-fit: contain; object-position: right bottom; }
 .content-layout { position: relative; }
@@ -167,14 +167,14 @@ body { background: #eaf7ff; }
   .header-note { display: block; max-width: 45%; font-size: 12px; line-height: 1.35; }
   .brand { font-size: 16px; gap: 2px; }
   .brand__icon { width: 32px; height: 32px; }
-  .page-intro { min-height: 210px; padding: 28px 0 54px; }
+  .page-intro { min-height: 180px; padding: 28px 0 54px; }
   .page-intro__content { width: 72%; }
   .page-intro__title { gap: 7px; }
   .page-intro__title img { width: 48px; height: 48px; }
   .page-intro h1 { font-size: clamp(21px, 6vw, 27px); }
   .page-intro__description { font-size: 13px; line-height: 1.45; }
   .eyebrow { font-size: 12px; margin-bottom: 14px; }
-  .page-intro__installer { width: 200px; }
+  .page-intro__installer { width: 180px; }
   .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card { padding: 16px; }
   .basis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .basis-grid dt { font-size: 13px; }
@@ -183,10 +183,13 @@ body { background: #eaf7ff; }
 @media (max-width: 475px) {
   .header-note { font-size: 11px; }
   .page-intro__title img { width: 30px; height: 30px; }
-  .page-intro h1 { font-size: clamp(18px,6vw,27px); }
+  .page-intro h1 { font-size: 25px; }
   .page-intro__description { font-size: 12px; }
   .page-intro__description span { display: block; margin-top: 1px; }
-  .page-intro__installer { width: 45%; min-width: 155px; bottom: 22px; right: -20px; }
+  .page-intro__installer { width: 35%; min-width: 145px; bottom: 22px; right: -20px; }
+}
+@media (max-width: 370px) {
+.page-intro__installer { width: 40%; min-width: auto; }
 }
 html { overflow-x: clip; }
 @media (max-width: 620px) {
