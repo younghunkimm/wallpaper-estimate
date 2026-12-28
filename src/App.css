@@ -90,7 +90,7 @@
 .statement-item:last-child { border-bottom: 0; }
 .statement-item__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; color: #071d49; font-size: 15px; }
 .statement-item__top span { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.statement-item__top strong { margin-left: auto; color: #123e80; text-align: right; font-size: 17px; overflow-wrap: anywhere; }
+.statement-item__top strong { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: #eaf1fc; color: #123e80; text-align: right; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
 .statement-item p { margin: 6px 0 0; color: #465b77; font-size: 13px; overflow-wrap: anywhere; }
 .statement-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-top: 28px; padding: 20px; border-radius: 8px; background: #eef4ff; color: #071d49; font-size: 16px; font-weight: 700; }
 .statement-total strong { margin-left: auto; color: #123e80; text-align: right; font-size: 22px; overflow-wrap: anywhere; }
@@ -189,3 +189,31 @@ html { overflow-x: clip; }
   .page-intro::before { inset-inline: calc((756px - 100cqw) / 2); }
 }
 
+
+/* 2차 결과 화면 개선 */
+@media (max-width: 620px) {
+  .result-section { margin-top: 20px; }
+  .result-lead { margin-bottom: 8px; }
+  .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card { padding: 12px; }
+  .basis-grid { margin-top: 10px; gap: 6px; }
+  .basis-grid > div { padding: 8px 10px; }
+  .cost-section, .statement-section { margin-top: 10px; }
+  .cost-intro { margin: 8px 0 0; }
+  .cost-group { margin-top: 10px; }
+  .cost-group > h3 { margin-bottom: 6px; padding: 5px 8px; }
+  .cost-item { padding: 8px; }
+  .cost-item + .cost-item { margin-top: 6px; }
+  .cost-input input, .custom-name input { height: 36px; }
+  .cost-operator, .cost-equals { height: 36px; }
+  .add-item.ui-button { margin-top: 6px; }
+  .estimate-total { margin-top: 10px; padding: 16px; }
+  .estimate-total__eyebrow { margin-bottom: 4px; }
+  .estimate-total__amount { margin-top: 4px; }
+  .statement-group { margin-top: 10px; }
+  .statement-group h3 { padding: 8px 10px; }
+  .statement-item { padding: 8px 0; }
+  .statement-item__top { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+  .statement-item__top span { flex: 1 1 0; }
+  .statement-item__top strong { flex: 0 1 auto; max-width: 60%; }
+  .statement-item p { margin-top: 3px; }
+}
