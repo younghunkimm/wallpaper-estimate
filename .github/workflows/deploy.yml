@@ -1,0 +1,96 @@
+name: 카페24 자동 배포
+
+on:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: cafe24-production
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        name: 빌드 및 SFTP 배포
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        steps:
+            - name: 소스 코드 체크아웃
+              uses: actions/checkout@v6
+
+            - name: Node.js 환경 설정
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "24"
+                  cache: npm
+
+            - name: 의존성 설치
+              run: npm ci
+
+            - name: 코드 검사
+              run: npm run lint --if-present
+
+            - name: 자산 정리 규칙 검증
+              run: node --test scripts/cleanup-assets.test.mjs
+
+            - name: 프로젝트 빌드
+              run: npm run build
+
+            - name: 빌드 결과 확인
+              run: test -f dist/index.html
+
+            - name: LFTP 설치
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y lftp
+
+            - name: SSH 호스트 키 설정
+              env:
+                  SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+              run: |
+                  mkdir -p ~/.ssh
+                  chmod 700 ~/.ssh
+                  printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  chmod 600 ~/.ssh/known_hosts
+
+            - name: 카페24 SFTP 배포
+              env:
+                  SFTP_HOST: ${{ secrets.SFTP_HOST }}
+                  SFTP_PORT: ${{ secrets.SFTP_PORT }}
+                  SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+                  LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+                  SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+              run: |
+                  lftp <<EOF
+                  set cmd:fail-exit yes
+                  set net:timeout 30
+                  set net:max-retries 2
+                  set sftp:auto-confirm no
+                  set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no"
+
+                  open --env-password -u "$SFTP_USERNAME" sftp://$SFTP_HOST:$SFTP_PORT
+
+                  cd "$SFTP_REMOTE_PATH"
+
+                  mirror --reverse --no-perms --verbose --exclude-glob index.html dist/ ./
+
+                  put dist/index.html -o index.html
+
+                  bye
+                  EOF
+
+            - name: 7일이 지난 이전 자산 정리
+              env:
+                  SFTP_HOST: ${{ secrets.SFTP_HOST }}
+                  SFTP_PORT: ${{ secrets.SFTP_PORT }}
+                  SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+                  LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+                  SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+              run: node scripts/cleanup-assets.mjs
+            - name: 배포 완료
+              run: echo "카페24 배포가 완료되었습니다."

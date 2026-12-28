@@ -20,21 +20,21 @@ function inputValue(value: AdjustableNumber) {
   return value.manual?.input ?? (value.automatic === null ? '' : String(value.automatic))
 }
 
-function CostItem({ item, onEdit, onRename, onRemove, errorField, focusName }: { item: EstimateItem; onEdit: EstimateEditorProps['onEdit']; onRename: EstimateEditorProps['onRename']; onRemove: EstimateEditorProps['onRemove']; errorField: EstimateEditorProps['errorField']; focusName: (id: string, node: HTMLInputElement | null) => void }) {
+function CostItem({ item, onEdit, onRename, onRemove, errorField, focusName, hideHeading }: { hideHeading: boolean; item: EstimateItem; onEdit: EstimateEditorProps['onEdit']; onRename: EstimateEditorProps['onRename']; onRemove: EstimateEditorProps['onRemove']; errorField: EstimateEditorProps['errorField']; focusName: (id: string, node: HTMLInputElement | null) => void }) {
   const amount = formatEstimateWon(item.subtotalKrw)
   const fallbackName = item.category === 'wallpaper' ? '추가 벽지' : item.category === 'material' ? '추가 부자재' : '기타 항목'
   const accessibleName = item.name || fallbackName
 
   return (
     <div className="cost-item" data-item-id={item.id}>
-      <div className="cost-item__heading">
+      {!hideHeading && <div className="cost-item__heading">
         {item.origin === 'custom' ? (
           <>
             <label className="custom-name"><span className="visually-hidden">{fallbackName} 이름</span><input ref={(node) => focusName(item.id, node)} aria-label={`${fallbackName} 이름`} value={item.name} onChange={(event) => onRename(item.id, event.target.value)} /></label>
             <Button variant="secondary" className="remove-item" aria-label={`${accessibleName} 삭제`} onClick={(event) => { event.currentTarget.closest('.cost-group')?.querySelector<HTMLButtonElement>('.add-item')?.focus(); onRemove(item.id) }}><Trash2 size={15} aria-hidden="true" /> 삭제</Button>
           </>
         ) : <h4>{item.name}</h4>}
-      </div>
+      </div>}
       {item.id === 'putty_labor' && <p className="cost-item__note">필요 시 수량을 직접 입력해 주세요.</p>}
       <div className="cost-item__calculation">
         <label className="cost-input"><span>수량{item.unit ? ` (${item.unit})` : ''}</span><input aria-label={`${accessibleName} 수량`} aria-invalid={errorField?.itemId === item.id && errorField.field === 'quantity' || undefined} aria-describedby={errorField?.itemId === item.id && errorField.field === 'quantity' ? 'cost-error-message' : undefined} type="text" inputMode="decimal" placeholder={item.origin === 'custom' ? (item.category === 'wallpaper' ? '롤 수' : '수량') : undefined} value={inputValue(item.quantity)} onChange={(event) => onEdit(item.id, 'quantity', event.target.value)} /></label>
@@ -80,7 +80,7 @@ export function EstimateEditor({ estimate, error, errorField, onEdit, onAdd, onR
         {groups.map((group, index) => (
           <div className="cost-group" key={group.name}>
             <h3>{index < 5 && <span>{String(index + 1).padStart(2, '0')}</span>}{group.name}</h3>
-            {group.items.map((item) => <CostItem key={item.id} item={item} onEdit={onEdit} onRename={onRename} onRemove={onRemove} errorField={errorField} focusName={focusName} />)}
+            {group.items.map((item) => <CostItem key={item.id} item={item} onEdit={onEdit} onRename={onRename} onRemove={onRemove} errorField={errorField} focusName={focusName} hideHeading={item.origin === 'automatic' && group.items.length === 1 && item.name === group.name} />)}
             {group.add && <Button variant="secondary" className="add-item" onClick={() => { pendingFocus.current = onAdd(group.add!.category) }}><Plus size={16} aria-hidden="true" /> {group.add.label}</Button>}
           </div>
         ))}
@@ -88,3 +88,4 @@ export function EstimateEditor({ estimate, error, errorField, onEdit, onAdd, onR
     </section>
   )
 }
+

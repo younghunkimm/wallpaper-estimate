@@ -14,6 +14,7 @@ import { useEstimateDraft } from './hooks/useEstimateDraft'
 import type { BuildingType, EstimateInput, WallpaperGrade, WorkScope } from './types/estimate'
 import { calculateEstimate } from './utils/calculateEstimate'
 import type { CalculationOutcome } from './utils/calculateEstimate'
+import { externalLinks } from './data/externalLinks'
 import './App.css'
 
 const scopeOptions = [
@@ -105,19 +106,22 @@ function App() {
       <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="#main" aria-label="부산정직한도배, 본문으로 이동">
-            <img className="brand__icon" src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
-            <span>부산<span className="brand__accent">정직한도배</span></span>
+          <a className="brand" href={externalLinks.naverTalk} target="_blank" rel="noopener noreferrer" aria-label="부산정직한도배, 네이버 톡톡 문의하기 (새 탭)">
+            <img className="brand__icon" src={`${import.meta.env.BASE_URL}brand.ico`} alt="" />
+            <span>부산정직한도배</span>
           </a>
-          <span className="header-note">우리 집 도배, 차근차근 준비하기</span>
+          {externalLinks.guide ? <a className="header-note" href={externalLinks.guide} target="_blank" rel="noopener noreferrer">시공 데이터 기반 견적 솔루션</a> : <span className="header-note">시공 데이터 기반 견적 솔루션</span>}
         </div>
       </header>
 
       <main id="main" className="page-shell" tabIndex={-1}>
         <div className="page-intro">
-          <p className="eyebrow"><span /> 간편 견적 계산기</p>
-          <h1>우리 집 도배 견적,<br /><span>얼마나 들까요?</span></h1>
-          <p className="page-intro__description">시공 정보를 입력하고 필요한 도배 견적을 확인해 보세요.</p>
+          <div className="page-intro__content">
+            <p className="eyebrow"><span /> 도배 전문가를 위한 실무형 계산기</p>
+            <div className="page-intro__title"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /><h1>도배 견적 계산기</h1></div>
+            <p className="page-intro__description">시공 조건별 자재 소요량 및 공사비 산출 시스템</p>
+          </div>
+          <img className="page-intro__installer" src={`${import.meta.env.BASE_URL}installer.webp`} alt="" />
         </div>
 
         <div className="content-layout">
@@ -150,6 +154,7 @@ function App() {
                 {error && <p id="estimate-form-error" className="form-error" role="alert">{error}</p>}
                 <Button type="submit" className="submit-button">견적 산출하기 <ArrowRight size={18} aria-hidden="true" /></Button>
                 <Button variant="secondary" className="reset-button" onClick={handleReset}>견적 초기화</Button>
+                {externalLinks.overview ? <a className="overview-link" href={externalLinks.overview} target="_blank" rel="noopener noreferrer">부산정직한도배 한눈에 보기 <ArrowRight size={18} aria-hidden="true" /></a> : <span className="overview-link" aria-disabled="true">부산정직한도배 한눈에 보기 <ArrowRight size={18} aria-hidden="true" /></span>}
               </form>
             </Card>
             {result && (
@@ -179,3 +184,4 @@ function App() {
 }
 
 export default App
+
