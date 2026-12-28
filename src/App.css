@@ -99,7 +99,6 @@
 
 @media (max-width: 760px) {
   .site-header__inner { height: 64px; }
-  .header-note { display: none; }
   .page-shell { padding: 44px 0 64px; }
   .page-intro { margin-bottom: 28px; }
   .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card, .estimate-total { padding: 24px 20px; }
@@ -132,7 +131,7 @@ body { background: #eaf7ff; }
 .page-intro__title img { width: 70px; height: 70px; object-fit: contain; flex: none; }
 .page-intro h1 { color: #fff; font-size: clamp(25px, 4vw, 36px); }
 .page-intro__description { color: #fff; margin-top: 14px; font-weight: 600; }
-.page-intro__installer { position: absolute; right: 0; bottom: 0; width: 38%; height: 100%; object-fit: contain; object-position: right bottom; }
+.page-intro__installer { position: absolute; right: 0; bottom: 0; width: 230px; height: 100%; object-fit: contain; object-position: right bottom; }
 .content-layout { position: relative; }
 .estimate-card.ui-card { padding: 22px; }
 .card-heading { padding: 12px 14px; border-radius: 10px; background: #d9f1ff; }
@@ -164,6 +163,7 @@ body { background: #eaf7ff; }
   .page-intro::before { left: -20px; right: -20px; }
 }
 @media (max-width: 620px) {
+  .site-header__inner { min-height: 40px; padding: 4px 0; }
   .header-note { display: block; max-width: 45%; font-size: 12px; line-height: 1.35; }
   .brand { font-size: 16px; }
   .brand__icon { width: 32px; height: 32px; }
@@ -174,11 +174,19 @@ body { background: #eaf7ff; }
   .page-intro h1 { font-size: clamp(21px, 6vw, 27px); }
   .page-intro__description { font-size: 13px; line-height: 1.45; }
   .eyebrow { font-size: 12px; margin-bottom: 14px; }
-  .page-intro__installer { width: 35%; }
+  .page-intro__installer { width: 200px; }
   .estimate-card.ui-card, .basis-card.ui-card, .cost-card.ui-card, .statement-card.ui-card { padding: 16px; }
   .basis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .basis-grid dt { font-size: 13px; }
   .cost-subtotal { padding-top: 0; }
+}
+@media (max-width: 475px) {
+  .header-note { font-size: 11px; }
+  .page-intro__title img { width: 30px; height: 30px; }
+  .page-intro h1 { font-size: clamp(18px,6vw,27px); }
+  .page-intro__description { font-size: 12px; }
+  .page-intro__description span { display: block; margin-top: 1px; }
+  .page-intro__installer { width: 45%; min-width: 155px; bottom: 22px; right: -20px; }
 }
 html { overflow-x: clip; }
 @media (max-width: 620px) {

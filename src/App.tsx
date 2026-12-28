@@ -119,7 +119,7 @@ function App() {
           <div className="page-intro__content">
             <p className="eyebrow"><span /> 도배 전문가를 위한 실무형 계산기</p>
             <div className="page-intro__title"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /><h1>도배 견적 계산기</h1></div>
-            <p className="page-intro__description">시공 조건별 자재 소요량 및 공사비 산출 시스템</p>
+            <p className="page-intro__description"><span>시공 조건별 자재 소요량 및</span>{' '}<span>공사비 산출 시스템</span></p>
           </div>
           <img className="page-intro__installer" src={`${import.meta.env.BASE_URL}installer.webp`} alt="" />
         </div>
