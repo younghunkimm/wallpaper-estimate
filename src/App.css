@@ -131,7 +131,7 @@ body { background: #eaf7ff; }
 .page-intro__title img { width: 70px; height: 70px; object-fit: contain; flex: none; }
 .page-intro h1 { color: #fff; font-size: 36px; }
 .page-intro__description { color: #fff; margin-top: 14px; font-weight: 600; }
-.page-intro__installer { position: absolute; right: 0; bottom: 0; width: 230px; height: 100%; object-fit: contain; object-position: right bottom; }
+.page-intro__installer { position: absolute; right: 0; bottom: 0; width: 230px; height: 100%; object-fit: contain; object-position: right bottom; pointer-events: none; }
 .content-layout { position: relative; }
 .estimate-card.ui-card { padding: 22px; }
 .card-heading { padding: 12px 14px; border-radius: 10px; background: #d9f1ff; }
