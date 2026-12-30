@@ -22,12 +22,12 @@ describe('기본 시공 정보 화면', () => {
     expect(html).not.toContain('견적 산출 근거')
   })
 
-  it('문의 링크를 새 탭으로 열고 미정 주소에는 링크를 만들지 않는다', () => {
+  it('문의와 안내 링크를 새 탭으로 연다', () => {
     const html = renderToStaticMarkup(<App />)
     expect(html).toContain('href="https://talk.naver.com/profile/wfd8qn6/form/1"')
     expect(html).toContain('target="_blank"')
-    expect(html).toMatch(/<span class="header-note">현장 견적 솔루션<\/span>/)
-    expect(html).toMatch(/<span class="overview-link" aria-disabled="true">/)
+    expect(html).toMatch(/<a class="header-note" href="https:\/\/cost\.voxyh\.com\/2026\/12\/blog-post\.html" target="_blank" rel="noopener noreferrer">현장 견적 솔루션<\/a>/)
+    expect(html).toMatch(/<a class="overview-link" href="https:\/\/cases\.voxyh\.com\/2026\/12\/sns\.html" target="_blank" rel="noopener noreferrer">/)
   })
 
   it('키보드 사용자가 본문으로 바로 이동할 수 있다', () => {
