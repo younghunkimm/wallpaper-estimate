@@ -24,9 +24,10 @@ describe('기본 시공 정보 화면', () => {
 
   it('문의와 안내 링크를 새 탭으로 연다', () => {
     const html = renderToStaticMarkup(<App />)
-    expect(html).toContain('href="https://talk.naver.com/profile/wfd8qn6/form/1"')
+    expect(html).toMatch(/<a class="brand" href="https:\/\/dobae-calc\.voxyh\.com\/"/)
+    expect(html).toMatch(/<a class="floating-contact" href="https:\/\/talk\.naver\.com\/profile\/wfd8qn6\/form\/1" target="_blank" rel="noopener noreferrer" aria-label="네이버 톡톡 상담하기 \(새 탭\)">/)
     expect(html).toContain('target="_blank"')
-    expect(html).toMatch(/<a class="header-note" href="https:\/\/cost\.voxyh\.com\/2026\/12\/blog-post\.html" target="_blank" rel="noopener noreferrer">현장 견적 솔루션<\/a>/)
+    expect(html).toMatch(/<a class="header-note" href="https:\/\/cost\.voxyh\.com\/2026\/12\/blog-post\.html" target="_blank" rel="noopener noreferrer" aria-label="앱 설치 안내 \(새 탭\)">앱 설치 안내<\/a>/)
     expect(html).toMatch(/<a class="overview-link" href="https:\/\/cases\.voxyh\.com\/2026\/12\/sns\.html" target="_blank" rel="noopener noreferrer">/)
   })
 

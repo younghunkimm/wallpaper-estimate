@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowDown, ArrowRight, Layers3, Ruler } from 'lucide-react'
+import { ArrowDown, ArrowRight, Layers3, MessageCircle, Ruler } from 'lucide-react'
 import { Button } from './components/Button'
 import { Card } from './components/Card'
 import { Checkbox } from './components/Checkbox'
@@ -106,11 +106,11 @@ function App() {
       <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href={externalLinks.naverTalk} target="_blank" rel="noopener noreferrer" aria-label="부산정직한도배, 네이버 톡톡 문의하기 (새 탭)">
+          <a className="brand" href={externalLinks.home} aria-label="부산정직한도배 홈페이지로 이동">
             <img className="brand__icon" src={`${import.meta.env.BASE_URL}brand.ico`} alt="" />
             <span>부산정직한도배</span>
           </a>
-          {externalLinks.guide ? <a className="header-note" href={externalLinks.guide} target="_blank" rel="noopener noreferrer">현장 견적 솔루션</a> : <span className="header-note">현장 견적 솔루션</span>}
+          {externalLinks.guide ? <a className="header-note" href={externalLinks.guide} target="_blank" rel="noopener noreferrer" aria-label="앱 설치 안내 (새 탭)">앱 설치 안내</a> : <span className="header-note">앱 설치 안내</span>}
         </div>
       </header>
 
@@ -179,6 +179,7 @@ function App() {
 
       </main>
       <footer className="site-footer"><span>부산정직한도배</span><span>우리 집을 위한 차분한 시작</span></footer>
+      <a className="floating-contact" href={externalLinks.naverTalk} target="_blank" rel="noopener noreferrer" aria-label="네이버 톡톡 상담하기 (새 탭)"><MessageCircle size={18} aria-hidden="true" /> 상담하기</a>
     </>
   )
 }
