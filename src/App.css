@@ -96,7 +96,7 @@
 .statement-total strong { margin-left: auto; color: #123e80; text-align: right; font-size: 22px; overflow-wrap: anywhere; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; width: min(100% - 40px, 756px); margin: auto; padding: 24px 0 32px; border-top: 1px solid #dfe7f2; color: #526577; font-size: 12px; }
 .site-footer span:first-child { color: #52627c; font-weight: 700; }
-.floating-contact { position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border: 1px solid #03c75a; border-radius: 999px; background: #03c75a; color: #062c17; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 3px 10px #071d4926; }
+.floating-contact { position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border: 1px solid #03c75a; border-radius: 999px; background: #03c75a; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 3px 10px #071d4926; }
 .floating-contact:hover { background: #00b551; border-color: #00b551; }
 html { scroll-padding-bottom: 80px; }
 @media print { .floating-contact { display: none; } }
