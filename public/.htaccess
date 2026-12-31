@@ -1,0 +1,8 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^jungjikdobae\.mycafe24\.com$ [NC]
+RewriteRule ^ https://dobae-calc.voxyh.com%{REQUEST_URI} [R=302,L,NE]
+
+RewriteCond %{HTTP_HOST} ^dobae-calc\.voxyh\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://dobae-calc.voxyh.com%{REQUEST_URI} [R=302,L,NE]
