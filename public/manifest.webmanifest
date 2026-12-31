@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "부산정직한도배 | 도배 견적 계산기",
-  "short_name": "도배 견적 계산기",
+  "name": "도배견적 계산기",
+  "short_name": "도배견적 계산기",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
